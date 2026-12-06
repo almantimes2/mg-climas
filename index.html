@@ -168,6 +168,16 @@
   .card h3{font-size:1.32rem;margin-bottom:10px}
   .card p{color:var(--muted);font-size:.97rem}
 
+  /* ---------- INSTALACIÓN Y GARANTÍA ---------- */
+  #garantia{padding:110px 0}
+  .gar-list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:9px}
+  .gar-list li{position:relative;padding-left:24px;color:var(--muted);font-size:.95rem;line-height:1.45}
+  .gar-list li::before{content:'';position:absolute;left:2px;top:.45em;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--teal))}
+  .gar-list.extra li::before{background:none;border:2px solid var(--teal);width:7px;height:7px}
+  .card .gar-price{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--navy);line-height:1;margin:2px 0 6px}
+  .card .gar-price small{font-size:.9rem;font-weight:600;color:var(--muted)}
+  .gar-note{text-align:center;color:var(--muted);font-size:.95rem;margin-top:34px}
+
   /* ---------- WHY ---------- */
   #nosotros{padding:110px 0;background:var(--navy);color:#fff;position:relative;overflow:hidden}
   #nosotros::before{content:'';position:absolute;inset:0;background:radial-gradient(700px 400px at 85% 0%,rgba(39,194,214,.18),transparent 60%)}
@@ -394,6 +404,7 @@
       <a href="#nosotros">Por qué nosotros</a>
       <a href="#trabajos" data-trabajos hidden>Trabajos</a>
       <a href="#promociones">Promociones</a>
+      <a href="#garantia">Garantía</a>
       <a href="#zona">Cobertura</a>
       <a href="#contacto">Contacto</a>
       <!-- Oculto por ahora (es una demo). Para reactivarlo, quita este comentario:
@@ -614,6 +625,53 @@
     </div>
 
     <p style="text-align:center;color:var(--muted);font-size:.95rem;margin-top:34px">¿Quieres aprovechar una promoción? <a href="#contacto" style="color:var(--teal);font-weight:600">Escríbenos</a> y con gusto te atendemos.</p>
+  </div>
+</section>
+
+<!-- ============ INSTALACIÓN Y GARANTÍA ============ -->
+<section id="garantia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Sin letras chiquitas</p>
+      <h2>Instalación básica y garantía</h2>
+      <p>Te decimos desde el principio qué incluye tu instalación, qué se cobra aparte y cómo te respaldamos durante un año.</p>
+    </div>
+    <div class="grid-services">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="9" rx="2"/><path d="M6 17v1M12 17v2M18 17v1"/><path d="M6 8h6"/></svg></div>
+        <h3>Qué incluye</h3>
+        <p class="gar-price">$1,500 <small>equipo de 1 tonelada · mano de obra</small></p>
+        <ul class="gar-list">
+          <li>Montaje de evaporadora y condensadora</li>
+          <li>Conexión con el material que trae el kit del equipo</li>
+          <li>Un barreno en muro para la tubería</li>
+          <li>Vacío, prueba de fugas y prueba de funcionamiento</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Se cobra aparte</h3>
+        <ul class="gar-list extra">
+          <li>Preparación eléctrica: cable, pastilla y línea dedicada</li>
+          <li>Material extra cuando el del kit no alcanza (tubería, cable, drenaje)</li>
+          <li>Base o soporte para la condensadora y canaleta</li>
+          <li>Barrenos extra, subir equipo a azotea o retirar un equipo anterior</li>
+        </ul>
+        <p style="margin-top:14px;font-size:.9rem">Todo extra se cotiza y se acuerda contigo antes de hacerlo.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+        <h3>1 año de garantía</h3>
+        <ul class="gar-list">
+          <li>Fugas de gas en nuestras conexiones, con la recarga incluida</li>
+          <li>Goteo de agua por drenaje o nivelación</li>
+          <li>Equipo flojo, desnivelado o con ruidos por la instalación</li>
+          <li>Conexiones eléctricas entre las unidades</li>
+        </ul>
+        <p style="margin-top:14px;font-size:.9rem">Te entregamos tu hoja de garantía por escrito. Las fallas de fábrica las cubre la marca y te ayudamos con el trámite.</p>
+      </div>
+    </div>
+    <p class="gar-note reveal">¿Dudas sobre tu instalación? <a href="https://wa.me/526145137488?text=Hola%20G2%20Climas%2C%20tengo%20una%20duda%20sobre%20la%20instalaci%C3%B3n%20b%C3%A1sica." target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Pregúntanos por WhatsApp</a>.</p>
   </div>
 </section>
 
