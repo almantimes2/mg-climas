@@ -37,6 +37,14 @@ jobs:
       - name: Generar fichas de producto y sitemap
         run: node tools/build-productos.js
 
+      # Sin estos dos pasos las fotos de fotos-trabajos/ nunca llegaban a la
+      # pagina: trabajos.js se quedaba vacio y la galeria seguia oculta.
+      - name: Instalar herramientas para optimizar fotos
+        run: npm ci --prefix tools
+
+      - name: Generar galeria de trabajos
+        run: node tools/build-trabajos.js
+
       - name: Armar la carpeta a publicar
         run: |
           mkdir -p _site
@@ -44,6 +52,7 @@ jobs:
             --exclude='.git' \
             --exclude='.github' \
             --exclude='tools' \
+            --exclude='fotos-trabajos' \
             --exclude='_site' \
             ./ _site/
           echo "archivos a publicar: $(find _site -type f | wc -l)"

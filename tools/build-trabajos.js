@@ -70,7 +70,7 @@ function leyendaDeNombre(archivo) {
   let s = path.basename(archivo, path.extname(archivo));
   s = s
     .replace(/^\d{4}[-_.]\d{2}([-_.]\d{2})?[-_. ]*/, '')       // 2026-11-18-
-    .replace(/^(img|dsc|dscn|pxl|photo|foto|image|whatsapp image)[-_ .(]*\d[\d\-_. ]*\)?(\s*at\s+[\d.]+)?[-_ ]*/i, '') // IMG_1234, PXL_..., foto (3)
+    .replace(/^(img|dsc|dscn|pxl|photo|foto|image|whatsapp image)[-_ .(]*\d[\d\-_. ]*\)?(\s*at\s+[\d.]+)?(\s*[ap]\.?\s?m\.?(?![a-z]))?(\s*\(\d+\))?[-_ ]*/i, '') // IMG_1234, PXL_..., foto (3), WhatsApp Image ... at 10.33.30 PM (2)
     .replace(/[-_]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();

@@ -4,7 +4,8 @@
    Lee la lista window.TRABAJOS (archivo trabajos.js, que se genera
    solo a partir de la carpeta fotos-trabajos/) y dibuja:
    • una cuadrícula de fotos que carga de a poco ("Ver más"),
-   • un visor ampliado con flechas, teclado y deslizar en el celular.
+   • un visor ampliado con flechas, teclado y deslizar en el celular,
+   • el carrusel del encabezado (hasta 8 fotos).
    Si no hay fotos, la sección y sus enlaces siguen ocultos.
    No necesitas editar este archivo para agregar fotos.
    ============================================================ */
@@ -185,6 +186,100 @@
       else if (!e.shiftKey && (k === -1 || k === items.length - 1)) { e.preventDefault(); items[0].focus(); }
     }
   }
+
+  /* ---------- carrusel del encabezado (hero) ---------- */
+  (function(){
+    var hv = document.getElementById('heroVisual');
+    var track = document.getElementById('hgTrack');
+    var dotsBox = document.getElementById('hgDots');
+    if (!hv || !track || !dotsBox) return;
+
+    var HN = Math.min(data.length, 8);   // máximo 8 fotos en el encabezado
+    var DELAY = 4500;                    // cada cuánto cambia (milisegundos)
+    var hi = 0, timer = null, paused = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var slides = [], dots = [];
+
+    for (var i = 0; i < HN; i++){
+      var f = data[i];
+      var s = document.createElement('button');
+      s.type = 'button';
+      s.className = 'hg-slide' + (i === 0 ? ' on' : '');
+      s.setAttribute('data-i', i);
+      s.setAttribute('aria-label', 'Ampliar foto ' + (i + 1) + ' de ' + HN + (f.t ? ': ' + f.t : ''));
+      if (i !== 0) s.tabIndex = -1;
+      var img = document.createElement('img');
+      img.src = f.m;
+      img.srcset = f.m + ' 720w, ' + f.l + ' 1800w';
+      img.sizes = '(max-width:560px) 92vw, 470px';
+      img.alt = f.t || ALT;
+      img.decoding = 'async';
+      if (i === 0) img.setAttribute('fetchpriority', 'high'); else img.loading = 'lazy';
+      s.appendChild(img);
+      track.appendChild(s);
+      slides.push(s);
+
+      if (HN > 1){
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.setAttribute('aria-label', 'Ver foto ' + (i + 1));
+        if (i === 0) d.setAttribute('aria-current', 'true');
+        d.setAttribute('data-i', i);
+        dotsBox.appendChild(d);
+        dots.push(d);
+      }
+    }
+    hv.hidden = false;
+
+    function goH(n){
+      slides[hi].classList.remove('on'); slides[hi].tabIndex = -1;
+      if (dots[hi]) dots[hi].removeAttribute('aria-current');
+      hi = (n + HN) % HN;
+      slides[hi].classList.add('on'); slides[hi].tabIndex = 0;
+      if (dots[hi]) dots[hi].setAttribute('aria-current', 'true');
+    }
+    function stop(){ if (timer){ clearInterval(timer); timer = null; } }
+    function play(){
+      stop();
+      if (reduce || HN < 2 || paused || document.hidden) return;
+      timer = setInterval(function(){ goH(hi + 1); }, DELAY);
+    }
+
+    dotsBox.addEventListener('click', function(e){
+      var d = e.target.closest ? e.target.closest('button') : null;
+      if (d){ goH(parseInt(d.getAttribute('data-i'), 10)); play(); }
+    });
+    track.addEventListener('click', function(e){
+      var t = e.target.closest ? e.target.closest('.hg-slide') : null;
+      if (t) open(parseInt(t.getAttribute('data-i'), 10), t);
+    });
+
+    // se detiene mientras el mouse o el teclado están encima
+    var box = hv.querySelector('.hero-gal');
+    box.addEventListener('mouseenter', function(){ paused = true; stop(); });
+    box.addEventListener('mouseleave', function(){ paused = false; play(); });
+    box.addEventListener('focusin', function(){ paused = true; stop(); });
+    box.addEventListener('focusout', function(){ paused = false; play(); });
+    document.addEventListener('visibilitychange', play);
+
+    // deslizar en el celular
+    var sx = null, sy = null;
+    box.addEventListener('touchstart', function(e){
+      if (e.touches.length !== 1){ sx = null; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, { passive: true });
+    box.addEventListener('touchend', function(e){
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3){
+        e.preventDefault();          // que el deslizamiento no cuente como clic
+        goH(hi + (dx < 0 ? 1 : -1)); play();
+      }
+    });
+
+    play();
+  })();
 
   // un solo oyente para todas las fotos (también las que se agregan con "Ver más")
   grid.addEventListener('click', function(e){
