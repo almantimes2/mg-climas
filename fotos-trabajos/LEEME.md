@@ -28,6 +28,13 @@ Mientras la carpeta no tenga fotos, la sección no se muestra en la página.
   primero, pon la fecha al inicio del nombre: `2026-11-18-instalacion-minisplit-torreon.jpg`.
   Las fotos con nombre `IMG_xxxx` salen en orden de número (la más nueva primero).
 
+## Fotos de portada (las que salen primero)
+
+En el archivo `portada.txt` de esta carpeta pon, una por línea, el nombre exacto de las
+fotos que quieres hasta adelante. Esas salen primero en el carrusel del encabezado (que
+muestra las primeras 8) y al inicio de la galería, en el orden en que las escribas.
+Las demás salen después, en el orden normal.
+
 ## Texto debajo de cada foto
 
 Opción 1: el nombre del archivo. Se quita la fecha y se cambian los guiones por espacios:

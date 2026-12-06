@@ -28,6 +28,7 @@ const ORIGEN = path.join(RAIZ, 'fotos-trabajos');
 const DESTINO = path.join(RAIZ, 'img', 'trabajos');
 const MANIFIESTO = path.join(RAIZ, 'trabajos.js');
 const LEYENDAS = path.join(ORIGEN, 'leyendas.txt');
+const PORTADA = path.join(ORIGEN, 'portada.txt');
 
 const ANCHO_CHICA = 720;
 const ANCHO_GRANDE = 1800;
@@ -63,6 +64,15 @@ function leerLeyendas() {
     if (archivo && texto) mapa.set(archivo, texto);
   }
   return mapa;
+}
+
+/** Nombres de portada.txt (uno por linea, # = comentario), en minusculas. */
+function leerPortada() {
+  if (!fs.existsSync(PORTADA)) return [];
+  const lista = fs.readFileSync(PORTADA, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)
+    .map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
+    .map((l) => l.normalize('NFC').toLowerCase());
+  return lista;
 }
 
 /** Texto de la foto a partir del nombre del archivo, si no hay leyenda. */
@@ -119,6 +129,11 @@ async function main() {
 
   // mas reciente primero: el nombre con fecha (2026-11-18-...) o IMG_ con numero mayor
   fotos.sort((a, b) => b.localeCompare(a, 'es', { numeric: true, sensitivity: 'base' }));
+
+  // las que estan en portada.txt van primero, en ese orden (el carrusel del encabezado toma las primeras)
+  const portada = leerPortada();
+  const rango = (a) => { const i = portada.indexOf(a.normalize('NFC').toLowerCase()); return i < 0 ? Infinity : i; };
+  fotos.sort((a, b) => rango(a) - rango(b)); // sort estable: el resto conserva su orden
 
   const leyendas = leerLeyendas();
   const usados = new Set();

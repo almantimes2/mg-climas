@@ -1,0 +1,10 @@
+# Fotos que salen primero (en el carrusel del encabezado y al inicio de la galería).
+# Una por línea, con el nombre exacto del archivo. El carrusel muestra las primeras 8.
+# Lo que empieza con # se ignora.
+WhatsApp Image 2026-11-18 at 10.33.30 PM (3).jpeg
+IMG_9511.jpg
+WhatsApp Image 2026-11-18 at 10.33.31 PM.jpeg
+IMG_9362.jpg
+IMG_1530.jpg
+IMG_9474.jpg
+IMG_9490.jpg
