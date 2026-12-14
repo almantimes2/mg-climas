@@ -118,6 +118,15 @@
   .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:22px 0 20px}
   .hero h1 .underline{position:relative;white-space:nowrap}
   .hero h1 .underline::after{content:'';position:absolute;left:0;right:0;bottom:6px;height:14px;background:rgba(39,194,214,.32);z-index:-1;border-radius:4px}
+  /* en celular el título puede partirse en dos renglones sin salirse de la pantalla;
+     el subrayado se dibuja como fondo para que siga a cada renglón */
+  @media(max-width:640px){
+    .hero h1{font-size:clamp(2.2rem,10.5vw,2.6rem);overflow-wrap:break-word}
+    .hero h1 .underline{white-space:normal;
+      background:linear-gradient(rgba(39,194,214,.32),rgba(39,194,214,.32)) 0 calc(100% - 4px)/100% 12px no-repeat;
+      -webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px}
+    .hero h1 .underline::after{display:none}
+  }
   .hero p.lead{font-size:1.18rem;color:var(--muted);max-width:520px;margin-bottom:34px}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:1rem;transition:transform .2s,box-shadow .25s;cursor:pointer;border:none}
@@ -325,6 +334,10 @@
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
 
+  /* que ningún texto largo (como el correo) ensanche las columnas en el celular */
+  .hero-grid>*,.why-grid>*,.zone-grid>*,.contact-grid>*{min-width:0}
+  .ci-item{overflow-wrap:anywhere}
+  @media(max-width:900px){ header .wrap.nav{margin:0 12px} }
   /* ---------- RESPONSIVE ---------- */
   @media(max-width:900px){
     .hero-grid,.why-grid,.zone-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
