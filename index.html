@@ -187,6 +187,29 @@
   .card .gar-price small{font-size:.9rem;font-weight:600;color:var(--muted)}
   .gar-note{text-align:center;color:var(--muted);font-size:.95rem;margin-top:34px}
 
+  /* ---------- PÓLIZAS DE MANTENIMIENTO ---------- */
+  .poliza-cta{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    padding:24px 28px;border-radius:24px;background:linear-gradient(135deg,rgba(39,194,214,.14),rgba(22,137,156,.1));border:1px solid rgba(22,137,156,.22)}
+  .poliza-cta h3{font-size:1.3rem;margin:0 0 4px}
+  .poliza-cta p{margin:0;color:var(--muted);font-size:.97rem}
+  .poliza-cta .btn svg{transition:transform .3s}
+  .poliza-cta .btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .polizas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+  .polizas[hidden]{display:none}
+  .plan{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px 24px;border-radius:24px;background:var(--white);border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(10,31,46,.35)}
+  .plan.destacado{border:2px solid var(--teal)}
+  .plan .tag-plan{position:absolute;top:-12px;left:24px;background:linear-gradient(135deg,var(--cyan),var(--teal));color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .plan h4{font-family:var(--display);font-size:1.25rem;margin:0;color:var(--navy)}
+  .plan .freq{font-family:var(--display);font-weight:800;font-size:1.7rem;color:var(--teal);line-height:1.1}
+  .plan .freq small{display:block;font-family:inherit;font-size:.85rem;font-weight:600;color:var(--muted)}
+  .plan .para{font-size:.9rem;color:var(--muted);margin:0}
+  .plan .gar-list{margin:6px 0 4px;flex:1}
+  .plan .btn{justify-content:center;padding:12px 20px;font-size:.95rem}
+  .plan .gar-list{align-content:start}
+  .plan .btn-ghost{border:1.5px solid var(--teal);color:var(--teal);background:transparent}
+  .plan .btn-ghost:hover{background:rgba(39,194,214,.1)}
+  .polizas-nota{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.9rem;margin:4px 0 0}
+  @media(max-width:900px){ .polizas{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto} }
   /* ---------- WHY ---------- */
   #nosotros{padding:110px 0;background:var(--navy);color:#fff;position:relative;overflow:hidden}
   #nosotros::before{content:'';position:absolute;inset:0;background:radial-gradient(700px 400px at 85% 0%,rgba(39,194,214,.18),transparent 60%)}
@@ -697,6 +720,42 @@
         <p style="margin-top:14px;font-size:.9rem">Te entregamos tu hoja de garantía por escrito. Las fallas de fábrica las cubre la marca y te ayudamos con el trámite.</p>
       </div>
     </div>
+    <div class="poliza-cta reveal">
+      <div>
+        <h3>¿Tienes varios equipos? Contrata una póliza</h3>
+        <p>Para casas, oficinas y negocios con 2 o más minisplits. Programamos las visitas por ti y te avisamos cuando toca.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="polizaBtn" aria-expanded="false" aria-controls="polizas">Ver planes de póliza
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="polizas" id="polizas" hidden>
+      <div class="plan">
+        
+        <h4>Póliza Básica</h4>
+        <div class="freq">2 mantenimientos <small>al año por equipo · cada 6 meses</small></div>
+        <p class="para">Para casas con varios equipos: uno antes del calor y otro a mitad de temporada.</p>
+        <ul class="gar-list"><li>Mantenimiento completo de cada equipo</li><li>Revisión eléctrica: voltaje, amperaje y conexiones</li><li>Reporte del estado de cada equipo después de cada visita</li></ul>
+        <a href="https://wa.me/526145137488?text=Hola%20G2%20Climas%2C%20quiero%20cotizar%20la%20P%C3%B3liza%20B%C3%A1sica%20%282%20mantenimientos%20al%20a%C3%B1o%29.%20Tengo%20___%20equipos." target="_blank" rel="noopener" class="btn btn-ghost">Cotizar por WhatsApp</a>
+      </div>
+      <div class="plan destacado">
+        <span class="tag-plan">Más elegido</span>
+        <h4>Póliza Plus</h4>
+        <div class="freq">3 mantenimientos <small>al año por equipo · cada 4 meses</small></div>
+        <p class="para">Para oficinas y casas con uso diario del aire.</p>
+        <ul class="gar-list"><li>Mantenimiento completo de cada equipo</li><li>Revisión eléctrica: voltaje, amperaje y conexiones</li><li>Reporte del estado de cada equipo después de cada visita</li><li>Atención prioritaria si un equipo falla</li></ul>
+        <a href="https://wa.me/526145137488?text=Hola%20G2%20Climas%2C%20quiero%20cotizar%20la%20P%C3%B3liza%20Plus%20%283%20mantenimientos%20al%20a%C3%B1o%29.%20Tengo%20___%20equipos." target="_blank" rel="noopener" class="btn btn-primary">Cotizar por WhatsApp</a>
+      </div>
+      <div class="plan">
+        
+        <h4>Póliza Empresarial</h4>
+        <div class="freq">4 mantenimientos <small>al año por equipo · cada 3 meses</small></div>
+        <p class="para">Para negocios, consultorios y locales que no pueden quedarse sin clima.</p>
+        <ul class="gar-list"><li>Mantenimiento completo de cada equipo</li><li>Revisión eléctrica: voltaje, amperaje y conexiones</li><li>Reporte del estado de cada equipo después de cada visita</li><li>Atención prioritaria si un equipo falla</li><li>Descuento en reparaciones y refacciones</li></ul>
+        <a href="https://wa.me/526145137488?text=Hola%20G2%20Climas%2C%20quiero%20cotizar%20la%20P%C3%B3liza%20Empresarial%20%284%20mantenimientos%20al%20a%C3%B1o%29.%20Tengo%20___%20equipos." target="_blank" rel="noopener" class="btn btn-ghost">Cotizar por WhatsApp</a>
+      </div>
+      <p class="polizas-nota">El precio depende de cuántos equipos tengas y de qué tipo son. Escríbenos y te cotizamos sin compromiso.</p>
+    </div>
     <p class="gar-note reveal">¿Dudas sobre tu instalación? <a href="https://wa.me/526145137488?text=Hola%20G2%20Climas%2C%20tengo%20una%20duda%20sobre%20la%20instalaci%C3%B3n%20b%C3%A1sica." target="_blank" rel="noopener" style="color:var(--teal);font-weight:600">Pregúntanos por WhatsApp</a>.</p>
   </div>
 </section>
@@ -890,5 +949,18 @@
      y la inyeccion automatica de Cloudflare requiere el proxy activo. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
   data-cf-beacon='{"token": "4d80ffb0d65c43a680b3eb75e328bd27"}'></script>
+<script>
+/* botón de pólizas: muestra u oculta los planes */
+(function(){
+  var b=document.getElementById('polizaBtn'), box=document.getElementById('polizas');
+  if(!b||!box) return;
+  b.addEventListener('click',function(){
+    var abrir=box.hidden; box.hidden=!abrir;
+    b.setAttribute('aria-expanded',abrir?'true':'false');
+    b.firstChild.nodeValue=abrir?'Ocultar planes ':'Ver planes de póliza ';
+    if(abrir) box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+})();
+</script>
 </body>
 </html>
